@@ -413,6 +413,8 @@ export function App({
   const remote = away && reachable(selected);
   // Whether the user closed the bar for the computer the session is on; the session menu still moves or forks it here.
   const awayBarClosed = !!selected?.device && prefs.awayBarClosed.includes(selected.device.id);
+  // The global switch leaves each computer's choice intact. Offline sessions always need the bar.
+  const showRemoteNotice = !remote || (prefs.showRemoteSessionNotice && !awayBarClosed);
   const setAwayBar = (deviceId: string, shown: boolean) =>
     setPrefs((value) => ({
       ...value,
@@ -3045,7 +3047,7 @@ export function App({
                 </IconButton>
               </div>
             )}
-            {selected && away && host.localProjects && !(remote && awayBarClosed) && (
+            {selected && away && host.localProjects && showRemoteNotice && (
               <div className="elsewhere-bar" role="status">
                 <Laptop />
                 {remote ? (
@@ -3158,7 +3160,7 @@ export function App({
                 session={selected}
                 projectName={projectIn(selected) ? projectName(projectIn(selected)!) : null}
                 elsewhere={
-                  remote && awayBarClosed && selected.device
+                  remote && prefs.showRemoteSessionNotice && awayBarClosed && selected.device
                     ? {
                         name: deviceName(t, selected.device, state.serverDeviceId),
                         show: () => setAwayBar(selected.device!.id, true),

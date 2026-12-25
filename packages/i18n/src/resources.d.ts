@@ -4845,7 +4845,7 @@ export type Resources = {
       };
       appearance: {
         name: '外观';
-        words: '主题 深色 浅色 工作步骤 回复小结 会话栏 输入框 排队 插话 Enter 额度 用量 首字 速度 缓存';
+        words: '主题 深色 浅色 工作步骤 回复小结 会话栏 输入框 排队 插话 Enter 额度 用量 首字 速度 缓存 远程会话 电脑 设备 提示 在本机继续 分叉';
       };
       connection: {
         name: '连接';
@@ -5158,6 +5158,11 @@ export type Resources = {
       enter: '运行中按 Enter';
       enterDetail: '{{key}} 或长按发送键：{{other}}';
       enterDetailHold: '长按发送键：{{other}}';
+    };
+    remoteSession: {
+      heading: '远程会话';
+      show: '显示远程会话提示';
+      detail: '在输入框上方显示远程电脑的名称和“在本机继续”“分叉到本机”按钮。关闭后，命令仍在远程电脑上执行，离线和重连提示仍会显示。重新开启时保留每台电脑的收起状态。';
     };
     signIn: {
       heading: '登录';
@@ -9061,6 +9066,9 @@ export type Messages = {
   'settings:input.enter': Record<string, never>;
   'settings:input.enterDetail': { key: Value; other: Value };
   'settings:input.enterDetailHold': { other: Value };
+  'settings:remoteSession.heading': Record<string, never>;
+  'settings:remoteSession.show': Record<string, never>;
+  'settings:remoteSession.detail': Record<string, never>;
   'settings:signIn.heading': Record<string, never>;
   'settings:signIn.remember': Record<string, never>;
   'settings:signIn.rememberDetail': Record<string, never>;

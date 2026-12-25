@@ -28,6 +28,8 @@ export type Prefs = {
   // the computer's id, a line break and the folder's pathKey(), and the sessions with no project by the
   // computer's id and a line break.
   collapsedElsewhere: string[];
+  // Show the notice and migration actions for online remote sessions.
+  showRemoteSessionNotice: boolean;
   // The other computers, by id, whose sessions open without the bar that says commands run there: the message box
   // names the computer instead, and brings the bar back.
   awayBarClosed: string[];
@@ -81,6 +83,7 @@ const defaults: Prefs = {
   pinnedProjects: [],
   collapsedProjects: [],
   collapsedElsewhere: [],
+  showRemoteSessionNotice: true,
   awayBarClosed: [],
   notify: {
     enabled: true,
@@ -128,6 +131,7 @@ export function readPrefs(saved: any = shared('prefs') ?? stored()): Prefs {
       pinnedProjects: strings(saved.pinnedProjects),
       collapsedProjects: strings(saved.collapsedProjects),
       collapsedElsewhere: strings(saved.collapsedElsewhere),
+      showRemoteSessionNotice: saved.showRemoteSessionNotice !== false,
       awayBarClosed: strings(saved.awayBarClosed),
       notify: {
         ...defaults.notify,

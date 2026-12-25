@@ -83,6 +83,68 @@ test('another computer works on a session while its own is connected; both see t
   await context.close();
 });
 
+test('the remote notice switch persists, preserves per-computer choices and leaves offline warnings visible', async ({
+  page,
+  browser,
+  baseURL,
+}) => {
+  await page.goto('/');
+  await login(page);
+  const title = await createSession(page, '远程会话提示');
+  const context = await browser.newContext({ baseURL });
+  const other = await context.newPage();
+  await other.goto('/');
+  await login(other);
+  await other.getByRole('button', { name: '展开其他设备的会话', exact: true }).click();
+  const row = other.locator('.session-row').filter({ hasText: title });
+  await row.click();
+  const bar = other.locator('.elsewhere-bar');
+  const named = other.getByTitle(/会话所在的电脑/);
+  const toggleNotice = async (enabled: boolean) => {
+    await other.getByRole('button', { name: '设置与账号', exact: true }).click();
+    await other.getByRole('menuitem', { name: '设置', exact: true }).click();
+    await other
+      .getByRole('navigation', { name: '设置分类' })
+      .getByRole('button', { name: '外观', exact: true })
+      .click();
+    const notice = other.getByRole('switch', { name: '显示远程会话提示', exact: true });
+    await expect(notice).toBeChecked({ checked: !enabled });
+    await notice.click();
+    await expect(notice).toBeChecked({ checked: enabled });
+    await other.getByRole('button', { name: '会话', exact: true }).click();
+    await expect(other.locator('.composer')).toBeVisible();
+  };
+
+  await expect(bar).toContainText('作用于那台电脑');
+  await toggleNotice(false);
+  await expect(bar).toHaveCount(0);
+  await other.reload();
+  await login(other);
+  await row.click();
+  await expect(other.locator('.composer')).toBeVisible();
+  await expect(bar).toHaveCount(0);
+  await expect(named).toHaveCount(0);
+  await send(other, '关闭提示后仍在远程执行');
+  await expect(page.getByText('关闭提示后仍在远程执行', { exact: true })).toBeVisible();
+  await settled(other);
+  await toggleNotice(true);
+  await expect(bar).toContainText('作用于那台电脑');
+
+  await bar.getByRole('button', { name: /关闭提示/ }).click();
+  await expect(named).toBeVisible();
+  await toggleNotice(false);
+  await expect(named).toHaveCount(0);
+  await toggleNotice(true);
+  await expect(bar).toHaveCount(0);
+  await named.click();
+  await expect(bar).toContainText('作用于那台电脑');
+  await toggleNotice(false);
+  await page.close();
+  await expect(other.locator('.composer')).toHaveCount(0);
+  await expect(bar).toContainText('不在线');
+  await context.close();
+});
+
 test('a session is started in, or moved to, a project of another connected computer', async ({
   page,
   browser,

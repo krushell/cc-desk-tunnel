@@ -706,6 +706,18 @@ function Appearance({ browser }: { browser: boolean }) {
           </select>
         </label>
       </div>
+      <h2 className="page-heading">{t('settings:remoteSession.heading')}</h2>
+      <div className="card">
+        <Row title={t('settings:remoteSession.show')} detail={t('settings:remoteSession.detail')}>
+          <Switch
+            label={t('settings:remoteSession.show')}
+            checked={prefs.showRemoteSessionNotice}
+            onChange={(value) =>
+              setPrefs((prefs) => ({ ...prefs, showRemoteSessionNotice: value }))
+            }
+          />
+        </Row>
+      </div>
       <TranscriptViewSettings />
       <ReplyStats />
       <SessionBarSettings />

@@ -245,7 +245,7 @@
     },
     "appearance": {
       "name": "Appearance",
-      "words": "theme dark light work steps reply summary session bar input queue Enter quota usage first token speed cache"
+      "words": "theme dark light work steps reply summary session bar input queue Enter quota usage first token speed cache remote session computer device notice continue fork"
     },
     "connection": {
       "name": "Connection",
@@ -560,6 +560,11 @@
     "enter": "Enter while Claude works",
     "enterDetail": "{{key}} or holding the send button: {{other}}",
     "enterDetailHold": "Holding the send button: {{other}}"
+  },
+  "remoteSession": {
+    "heading": "Remote sessions",
+    "show": "Show remote session notice",
+    "detail": "Show the remote computer’s name and the “Continue on this computer” and “Fork to this computer” buttons above the input box. When off, commands still run remotely and offline and reconnection notices remain visible. Turning this back on keeps the notice collapsed on computers where you closed it."
   },
   "signIn": {
     "heading": "Sign-in",
